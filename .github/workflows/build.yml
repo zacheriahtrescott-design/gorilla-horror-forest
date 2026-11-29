@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip if needed
+        run: |
+          ls -R | head -50
+          for z in *.zip; do [ -f "$z" ] && unzip -qo "$z"; done; true
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +18,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle assembleDebug
+      - name: Build
+        run: |
+          S=$(find . -name settings.gradle -path '*GorillaHorrorForestAPK*' | head -1)
+          [ -z "$S" ] && S=$(find . -name settings.gradle | head -1)
+          echo "Using $S"
+          cd "$(dirname "$S")"
+          gradle assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
         with:
           name: GorillaHorrorForest-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: out/app-debug.apk
