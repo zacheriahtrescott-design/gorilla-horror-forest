@@ -1,9 +1,0 @@
-Build the APK (needs Android Studio, or JDK 17+ and the Android SDK):
-
-Android Studio: File > Open this folder, wait for sync, then Build > Build APK(s).
-Command line:   gradle assembleDebug   (set ANDROID_HOME to your SDK)
-Output:         app/build/outputs/apk/debug/app-debug.apk
-Copy it to your phone and install (allow "install unknown apps").
-
-The game (index.html), three.js and PeerJS are bundled in app/src/main/assets, so only
-multiplayer needs internet (PeerJS public signaling server).
